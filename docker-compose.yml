@@ -1,0 +1,13 @@
+version: "3.9"
+
+services:
+  ai-video-creator:
+    build: .
+    container_name: ai-video-creator
+    ports:
+      - "8502:8501"
+    env_file:
+      - .env
+    volumes:
+      - ./output:/app/output
+    restart: unless-stopped
